@@ -1,15 +1,18 @@
 {
   "name": "frota-prime",
-  "version": "1.0.0",
+  "version": "0.5.0",
   "description": "Sistema de locação de veículos",
-  "keywords": [
-    "nodejs",
-    "express",
-    "typescript",
-    "zod",
-    "react",
-    "prisma"
-  ],
+  "author": "@calebearcilio, @luispaivaa, @matheushromao",
+  "packageManager": "pnpm@12.23.0",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "prisma:generate": "pnpm -F @frota-prime/api prisma:generate",
+    "prisma:migrate": "pnpm -F @frota-prime/api prisma:migrate"
+  },
   "homepage": "https://github.com/calebearcilio/FrotaPrime#readme",
   "bugs": {
     "url": "https://github.com/calebearcilio/FrotaPrime/issues"
@@ -18,12 +21,8 @@
     "type": "git",
     "url": "git+https://github.com/calebearcilio/FrotaPrime.git"
   },
-  "license": "ISC",
-  "author": "calebearcilio, luispaivaa, matheushromao",
-  "type": "commonjs",
-  "main": "index.js",
-  "scripts": {
-    "dev:api": "npm run dev --prefix api",
-    "setup": "npm run setup --prefix api"
+  "devDependencies": {
+    "turbo": "^2.11.13",
+    "typescript": "^7.0.2"
   }
 }

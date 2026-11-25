@@ -1,0 +1,4 @@
+{
+  "extends": "@frota-prime/tsconfig/base.json",
+  "include": ["src"]
+}
