@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
+import type { Rental } from "@frota-prime/contracts";
 import api, { getApiErrorMessage } from "../api/api";
-import type { Rental } from "../api/api";
 import RentalForm from "../components/RentalForm";
 import RentalList from "../components/RentalList";
 

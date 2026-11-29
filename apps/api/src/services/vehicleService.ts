@@ -1,6 +1,6 @@
+import { CreateVehicleData, Vehicle } from "@frota-prime/contracts";
 import { VehicleAlreadyExistsError } from "../errors/vehicles/VehicleAlreadyExistsError";
 import { prisma } from "../repository/prisma";
-import { CreateVehicleData } from "../schemas/vehicleSchema";
 
 const toVehicleResponse = (vehicle: {
   id: number;
@@ -10,7 +10,7 @@ const toVehicleResponse = (vehicle: {
   year: number;
   dailyRate: { toNumber(): number };
   available: boolean;
-}) => ({
+}): Vehicle => ({
   id: vehicle.id,
   brand: vehicle.brand,
   model: vehicle.model,
@@ -21,7 +21,7 @@ const toVehicleResponse = (vehicle: {
 });
 
 class VehicleService {
-  async create(vehicleData: CreateVehicleData) {
+  async create(vehicleData: CreateVehicleData): Promise<Vehicle> {
     try {
       const vehicle = await prisma.vehicle.create({
         data: {
@@ -48,7 +48,7 @@ class VehicleService {
     }
   }
 
-  async list(available?: boolean) {
+  async list(available?: boolean): Promise<Vehicle[]> {
     const vehicles = await prisma.vehicle.findMany({
       ...(available === undefined ? {} : { where: { available } }),
       orderBy: { id: "asc" },

@@ -1,20 +1,15 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import type { AuthLoginData, AuthResponse } from "@frota-prime/contracts";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/useAuth";
 import api, { getApiErrorMessage } from "../api/api";
-import type { AuthResponse } from "../api/api";
-
-type LoginForm = {
-  email: string;
-  password: string;
-};
 
 const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [form, setForm] = useState<LoginForm>({ email: "", password: "" });
+  const [form, setForm] = useState<AuthLoginData>({ email: "", password: "" });
   const [notice, setNotice] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 

@@ -1,17 +1,7 @@
+import type { AuthSession } from "@frota-prime/contracts";
+
 export const AUTH_SESSION_KEY = "frotaprime.auth";
 export const AUTH_UNAUTHORIZED_EVENT = "frotaprime:unauthorized";
-
-export type AuthUser = {
-  id: number;
-  name: string;
-  email: string;
-  createdAt: string;
-};
-
-export type AuthSession = {
-  user: AuthUser;
-  token: string;
-};
 
 export const getStoredSession = (): AuthSession | null => {
   if (typeof window === "undefined") return null;

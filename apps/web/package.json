@@ -2,11 +2,12 @@
   "name": "@frota-prime/web",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "start": "vite preview",
     "setup": "pnpm i"
   },
   "dependencies": {

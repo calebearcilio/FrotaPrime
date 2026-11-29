@@ -1,4 +1,5 @@
-import type { Rental } from "../api/api";
+import { RENTAL_STATUS } from "@frota-prime/contracts";
+import type { Rental } from "@frota-prime/contracts";
 
 type RentalListProps = {
   rentals: Rental[];
@@ -64,7 +65,7 @@ const RentalList = ({
         </thead>
         <tbody>
           {rentals.map((rental) => {
-            const isActive = rental.status === "ACTIVE";
+            const isActive = rental.status === RENTAL_STATUS.ACTIVE;
             const isFinalizing = finalizingId === rental.id;
 
             return (

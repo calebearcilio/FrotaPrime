@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import type {
+  CreateRentalInput,
+  ListVehiclesQuery,
+  Rental,
+  Vehicle,
+} from "@frota-prime/contracts";
 import api, { getApiErrorMessage } from "../api/api";
-import type { Rental, Vehicle } from "../api/api";
 
 type RentalFormData = {
   vehicleId: string;
@@ -37,9 +42,11 @@ const RentalForm = ({ reloadTrigger = 0, onCreated }: RentalFormProps) => {
   useEffect(() => {
     let isActive = true;
 
+    const params: ListVehiclesQuery = { disponivel: "true" };
+
     api
       .get<Vehicle[]>("/veiculos", {
-        params: { disponivel: "true" },
+        params,
       })
       .then((response) => {
         if (!isActive) return;
@@ -78,11 +85,12 @@ const RentalForm = ({ reloadTrigger = 0, onCreated }: RentalFormProps) => {
     setIsSubmitting(true);
 
     try {
-      const response = await api.post<Rental>("/locacoes", {
+      const payload: CreateRentalInput = {
         vehicleId: Number(form.vehicleId),
         startDate: form.startDate,
         expectedReturnDate: form.expectedReturnDate,
-      });
+      };
+      const response = await api.post<Rental>("/locacoes", payload);
 
       setForm(emptyForm);
       setCreatedRental(response.data);

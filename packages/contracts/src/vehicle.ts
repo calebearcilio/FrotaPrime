@@ -1,4 +1,4 @@
-import z from "zod";
+import { z } from "zod";
 
 export const createVehicleSchema = z.object({
   brand: z.string("Marca inválida").trim().min(1, "Marca é obrigatória"),
@@ -19,4 +19,19 @@ export const listVehiclesQuerySchema = z.object({
   disponivel: z.enum(["true", "false"]).optional(),
 });
 
+export const vehicleSchema = z.object({
+  id: z.number().int(),
+  brand: z.string(),
+  model: z.string(),
+  licensePlate: z.string(),
+  year: z.number().int(),
+  dailyRate: z.number(),
+  available: z.boolean(),
+});
+
 export type CreateVehicleData = z.infer<typeof createVehicleSchema>;
+export type ListVehiclesQuery = z.infer<typeof listVehiclesQuerySchema>;
+export type VehicleAvailabilityFilter =
+  | "all"
+  | NonNullable<ListVehiclesQuery["disponivel"]>;
+export type Vehicle = z.infer<typeof vehicleSchema>;

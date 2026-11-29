@@ -1,24 +1,28 @@
 import { useEffect, useState } from "react";
+import type {
+  ListVehiclesQuery,
+  Vehicle,
+  VehicleAvailabilityFilter,
+} from "@frota-prime/contracts";
 import api, { getApiErrorMessage } from "../api/api";
-import type { Vehicle } from "../api/api";
 import VehicleForm from "../components/VehicleForm";
 import VehicleList from "../components/VehicleList";
 
-type AvailabilityFilter = "all" | "true" | "false";
-
 const AutomobilePage = () => {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [filter, setFilter] = useState<AvailabilityFilter>("all");
+  const [filter, setFilter] = useState<VehicleAvailabilityFilter>("all");
   const [reloadKey, setReloadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let isActive = true;
+    const params: ListVehiclesQuery | undefined =
+      filter === "all" ? undefined : { disponivel: filter };
 
     api
       .get<Vehicle[]>("/veiculos", {
-        params: filter === "all" ? undefined : { disponivel: filter },
+        params,
       })
       .then((response) => {
         if (!isActive) return;
@@ -40,7 +44,7 @@ const AutomobilePage = () => {
     };
   }, [filter, reloadKey]);
 
-  const handleFilterChange = (value: AvailabilityFilter) => {
+  const handleFilterChange = (value: VehicleAvailabilityFilter) => {
     setIsLoading(true);
     setFilter(value);
   };
@@ -70,7 +74,9 @@ const AutomobilePage = () => {
                 id="vehicle-filter"
                 value={filter}
                 onChange={(event) =>
-                  handleFilterChange(event.target.value as AvailabilityFilter)
+                  handleFilterChange(
+                    event.target.value as VehicleAvailabilityFilter,
+                  )
                 }
               >
                 <option value="all">Todos</option>

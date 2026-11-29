@@ -1,8 +1,8 @@
 import { Router } from "express";
+import { createRentalSchema } from "@frota-prime/contracts";
 import rentalController from "../controllers/rentalController";
 import { authValidate } from "../middlewares/authValidation";
 import { bodyValidate } from "../middlewares/schemaValidation";
-import { createRentalSchema } from "../schemas/rentalSchema";
 
 const rentalRoutes: Router = Router();
 

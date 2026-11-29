@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import { ApiErrorResponse } from "@frota-prime/contracts";
 import { ApiError } from "../errors/ApiError";
 
 export const globalErrorHandler = (
@@ -8,13 +9,15 @@ export const globalErrorHandler = (
   _next: NextFunction,
 ) => {
   if (error instanceof ApiError) {
-    return res.status(error.statusCode).json({
+    const body: ApiErrorResponse = {
       message: error.message,
-    });
+    };
+    return res.status(error.statusCode).json(body);
   }
 
   console.log(error);
-  return res.status(500).json({
+  const body: ApiErrorResponse = {
     message: "Erro interno do servidor",
-  });
+  };
+  return res.status(500).json(body);
 };

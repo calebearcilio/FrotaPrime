@@ -1,4 +1,4 @@
-import type { Vehicle } from "../api/api";
+import type { Vehicle } from "@frota-prime/contracts";
 
 type VehicleListProps = {
   vehicles: Vehicle[];

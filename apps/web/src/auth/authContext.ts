@@ -1,6 +1,5 @@
 import { createContext } from "react";
-import type { AuthResponse } from "../api/api";
-import type { AuthUser } from "./sessionStorage";
+import type { AuthResponse, AuthUser } from "@frota-prime/contracts";
 
 export type AuthContextValue = {
   user: AuthUser | null;

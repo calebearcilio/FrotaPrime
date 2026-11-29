@@ -1,52 +1,10 @@
 import axios from "axios";
+import type { ApiErrorResponse } from "@frota-prime/contracts";
 import {
   AUTH_SESSION_KEY,
   AUTH_UNAUTHORIZED_EVENT,
   clearStoredSession,
 } from "../auth/sessionStorage";
-
-export type AuthResponse = {
-  data: {
-    id: number;
-    name: string;
-    email: string;
-    createdAt: string;
-  };
-  token: string;
-  message: string;
-};
-
-export type Vehicle = {
-  id: number;
-  brand: string;
-  model: string;
-  licensePlate: string;
-  year: number;
-  dailyRate: number;
-  available: boolean;
-};
-
-export type RentalStatus = "ACTIVE" | "COMPLETED";
-
-export type Rental = {
-  id: number;
-  userId: number;
-  vehicleId: number;
-  startDate: string;
-  expectedReturnDate: string;
-  returnDate: string | null;
-  totalAmount: number;
-  status: RentalStatus;
-  vehicle: Vehicle;
-};
-
-type ApiErrorResponse = {
-  message?: string;
-  errors?: {
-    field?: string;
-    description?: string;
-  }[];
-};
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? "http://localhost:3000",

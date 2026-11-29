@@ -1,8 +1,8 @@
 import axios from "axios";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import type { CreateVehicleData, Vehicle } from "@frota-prime/contracts";
 import api, { getApiErrorMessage } from "../api/api";
-import type { Vehicle } from "../api/api";
 
 type VehicleFormData = {
   brand: string;
@@ -41,13 +41,14 @@ const VehicleForm = ({ onCreated }: VehicleFormProps) => {
     setIsSubmitting(true);
 
     try {
-      const response = await api.post<Vehicle>("/veiculos", {
+      const payload: CreateVehicleData = {
         brand: form.brand,
         model: form.model,
         licensePlate: form.licensePlate.trim().toUpperCase(),
         year: Number(form.year),
         dailyRate: Number(form.dailyRate),
-      });
+      };
+      const response = await api.post<Vehicle>("/veiculos", payload);
       setForm(emptyForm);
       setSuccess(`Veículo ${response.data.licensePlate} cadastrado com sucesso.`);
       onCreated(response.data);

@@ -1,10 +1,15 @@
+import {
+  CreateRentalData,
+  RENTAL_STATUS,
+  Rental,
+  RentalStatus,
+} from "@frota-prime/contracts";
 import { VehicleNotFoundError } from "../errors/vehicles/VehicleNotFoundError";
 import { VehicleUnavailableError } from "../errors/vehicles/VehicleUnavailableError";
 import { RentalAlreadyFinalizedError } from "../errors/rentals/RentalAlreadyFinalizedError";
 import { RentalForbiddenError } from "../errors/rentals/RentalForbiddenError";
 import { RentalNotFoundError } from "../errors/rentals/RentalNotFoundError";
 import { prisma } from "../repository/prisma";
-import { CreateRentalData } from "../schemas/rentalSchema";
 
 const toRentalResponse = (rental: {
   id: number;
@@ -14,7 +19,7 @@ const toRentalResponse = (rental: {
   expectedReturnDate: Date;
   returnDate: Date | null;
   totalAmount: { toNumber(): number };
-  status: string;
+  status: RentalStatus;
   vehicle: {
     id: number;
     brand: string;
@@ -24,13 +29,13 @@ const toRentalResponse = (rental: {
     dailyRate: { toNumber(): number };
     available: boolean;
   };
-}) => ({
+}): Rental => ({
   id: rental.id,
   userId: rental.userId,
   vehicleId: rental.vehicleId,
-  startDate: rental.startDate,
-  expectedReturnDate: rental.expectedReturnDate,
-  returnDate: rental.returnDate,
+  startDate: rental.startDate.toISOString(),
+  expectedReturnDate: rental.expectedReturnDate.toISOString(),
+  returnDate: rental.returnDate ? rental.returnDate.toISOString() : null,
   totalAmount: rental.totalAmount.toNumber(),
   status: rental.status,
   vehicle: {
@@ -52,7 +57,7 @@ class RentalService {
     return Math.max(1, Math.ceil(difference / DAY_IN_MS));
   }
 
-  async create(userId: number, rentalData: CreateRentalData) {
+  async create(userId: number, rentalData: CreateRentalData): Promise<Rental> {
     const rental = await prisma.$transaction(async (tx) => {
       const vehicle = await tx.vehicle.findUnique({
         where: { id: rentalData.vehicleId },
@@ -92,7 +97,7 @@ class RentalService {
     return toRentalResponse(rental);
   }
 
-  async finalize(userId: number, rentalId: number) {
+  async finalize(userId: number, rentalId: number): Promise<Rental> {
     const rental = await prisma.$transaction(async (tx) => {
       const existingRental = await tx.rental.findUnique({
         where: { id: rentalId },
@@ -106,13 +111,13 @@ class RentalService {
         throw new RentalForbiddenError();
       }
 
-      if (existingRental.status === "COMPLETED") {
+      if (existingRental.status === RENTAL_STATUS.COMPLETED) {
         throw new RentalAlreadyFinalizedError();
       }
 
       const updatedRental = await tx.rental.updateMany({
-        where: { id: rentalId, userId, status: "ACTIVE" },
-        data: { returnDate: new Date(), status: "COMPLETED" },
+        where: { id: rentalId, userId, status: RENTAL_STATUS.ACTIVE },
+        data: { returnDate: new Date(), status: RENTAL_STATUS.COMPLETED },
       });
 
       if (updatedRental.count === 0) {
@@ -133,7 +138,7 @@ class RentalService {
     return toRentalResponse(rental);
   }
 
-  async list(userId: number) {
+  async list(userId: number): Promise<Rental[]> {
     const rentals = await prisma.rental.findMany({
       where: { userId },
       include: { vehicle: true },

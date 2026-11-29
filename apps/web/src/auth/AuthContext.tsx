@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import type { AuthResponse } from "../api/api";
+import type { AuthResponse, AuthSession } from "@frota-prime/contracts";
 import { AuthContext } from "./authContext";
 import {
   AUTH_UNAUTHORIZED_EVENT,
@@ -8,7 +8,6 @@ import {
   getStoredSession,
   storeSession,
 } from "./sessionStorage";
-import type { AuthSession } from "./sessionStorage";
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [session, setSession] = useState<AuthSession | null>(getStoredSession);

@@ -1,16 +1,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import type { AuthResponse, AuthSignupData } from "@frota-prime/contracts";
 import { Link, useNavigate } from "react-router-dom";
 import api, { getApiErrorMessage } from "../api/api";
-import type { AuthResponse } from "../api/api";
 import { useAuth } from "../auth/useAuth";
-
-type RegisterForm = {
-    name: string;
-    email: string;
-    password: string;
-    confirmPassword: string;
-};
 
 type FormNotice = {
     kind: "error";
@@ -20,7 +13,7 @@ type FormNotice = {
 const RegisterPage = () => {
     const { login } = useAuth();
     const navigate = useNavigate();
-    const [form, setForm] = useState<RegisterForm>({
+    const [form, setForm] = useState<AuthSignupData>({
         name: "",
         email: "",
         password: "",

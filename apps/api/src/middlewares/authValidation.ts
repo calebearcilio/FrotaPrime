@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
+import { TokenPayload } from "@frota-prime/contracts";
 import jwt from "jsonwebtoken";
 import { UnauthorizedError } from "../errors/auth/UnauthorizedError";
-import { TokenPayload } from "../types/TokenPayload";
 
 const JWT_SECRET = process.env.JWT_SECRET!;
 
