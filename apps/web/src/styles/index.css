@@ -1,0 +1,107 @@
+@layer theme, base, mui, components, utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+
+  --color-forest-950: #1d2923;
+  --color-forest-900: #202722;
+  --color-forest-850: #26332a;
+  --color-forest-800: #293a30;
+  --color-forest-750: #28342c;
+  --color-forest-700: #334d3c;
+  --color-forest-650: #3a5142;
+  --color-forest-600: #425d49;
+  --color-forest-550: #455f4d;
+
+  --color-lime-brand: #d7ed6d;
+  --color-lime-focus: #d5ef66;
+
+  --color-canvas: #edf0eb;
+  --color-surface: #f8f9f6;
+  --color-surface-hover: #edf2eb;
+  --color-border-panel: #dce1db;
+  --color-border-header: #d5dcd5;
+  --color-border-input: #cbd3cc;
+  --color-border-row: #e3e7e2;
+
+  --color-ink-primary: #202722;
+  --color-ink-heading: #26332a;
+  --color-ink-label: #303a34;
+  --color-ink-secondary: #68746d;
+  --color-ink-muted: #748078;
+  --color-ink-placeholder: #929b94;
+
+  --color-success-bg: #edf4e6;
+  --color-success-badge: #e4f0d8;
+  --color-success-border: #597c43;
+  --color-success-ink: #304b29;
+
+  --color-danger-bg: #fbefeb;
+  --color-danger-badge: #f6e3dd;
+  --color-danger-border: #bd563d;
+  --color-danger-ink: #8c3829;
+
+  --color-neutral-badge: #e2e6e1;
+  --color-neutral-ink: #36473b;
+
+  --radius-control: 3px;
+  --radius-panel: 5px;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-canvas);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 3px solid var(--color-lime-focus);
+    outline-offset: 2px;
+  }
+}
+
+.brand-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 38px,
+    rgb(255 255 255 / 4%) 39px,
+    transparent 40px
+  );
+}
+
+.brand-image-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 19%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 19%,
+    #000 82%,
+    transparent 100%
+  );
+}
